@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetes Care Pro</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #64748b;
+            --danger: #ef4444;
+            --success: #22c55e;
+            --bg: #f8fafc;
+            --card: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            padding: 20px;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .grid-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            border-radius: 12px;
+            background: #f1f5f9;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: block;
+        }
+
+        .btn-group {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        button {
+            border: none;
+            border-radius: 12px;
+            padding: 12px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+
+        button:active { transform: scale(0.95); }
+
+        .btn-insulina { background: #dbeafe; color: #1e40af; }
+        .btn-remedio { background: #fef3c7; color: #92400e; }
+        .btn-glicose { background: #dcfce7; color: #166534; }
+
+        canvas {
+            max-height: 300px;
+        }
+
+        h2 { font-size: 1.1rem; margin-top: 0; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Diabetes Care</h1>
+        <i data-lucide="bell" style="color: var(--secondary)"></i>
+    </header>
+
+    <div class="card grid-stats">
+        <div class="stat-item">
+            <span class="stat-value" id="last-glucose">104</span>
+            <small>mg/dL (Última)</small>
+        </div>
+        <div class="stat-item">
+            <span class="stat-value" id="last-insulin">6u</span>
+            <small>Insulina Aplicada</small>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Tendência de Glicemia</h2>
+        <canvas id="glucoseChart"></canvas>
+    </div>
+
+    <div class="card">
+        <h2>Ações Rápidas</h2>
+        <div class="btn-group">
+            <button class="btn-glicose">
+                <i data-lucide="droplet"></i>
+                Glicose
+            </button>
+            <button class="btn-insulina">
+                <i data-lucide="syringe"></i>
+                Insulina
+            </button>
+            <button class="btn-remedio">
+                <i data-lucide="pill"></i>
+                Remédio
+            </button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Próximas Doses</h2>
+        <div style="display: flex; align-items: center; gap: 15px; padding: 10px 0; border-bottom: 1px solid #eee;">
+            <i data-lucide="clock" size="18"></i>
+            <div>
+                <strong>Metformina 850mg</strong><br>
+                <small>Hoje às 20:00</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Inicializar ícones
+    lucide.createIcons();
+
+    // Configuração do Gráfico (Chart.js)
+    const ctx = document.getElementById('glucoseChart').getContext('2d');
+    const glucoseChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: ['08:00', '10:00', '12:00', '14:00', '16:00', '18:00'],
+            datasets: [{
+                label: 'Glicose (mg/dL)',
+                data: [95, 110, 140, 125, 105, 115],
+                borderColor: '#2563eb',
+                backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                fill: true,
+                tension: 0.4,
+                borderWidth: 3,
+                pointRadius: 5,
+                pointBackgroundColor: '#2563eb'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: false,
+                    suggestedMin: 70,
+                    suggestedMax: 180,
+                    grid: { color: '#f1f5f9' }
+                },
+                x: { grid: { display: false } }
+            },
+            plugins: {
+                legend: { display: false }
+            }
+        }
+    });
+
+    // Simulação de clique nos botões
+    document.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const acao = btn.innerText.trim();
+            alert(`Abrindo formulário para: ${acao}`);
+        });
+    });
+</script>
+
+</body>
+</html>
